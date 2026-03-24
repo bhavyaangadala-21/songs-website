@@ -1,0 +1,247 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telugu Songs Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Montserrat;
+background:#121212;
+color:white;
+}
+header{
+text-align:center;
+padding:30px;
+background:#181818;
+border-bottom:1px solid #333;
+}
+
+h1{
+font-family:Pacifico;
+font-size:40px;
+color:#1DB954;
+}
+
+.searchBox{
+text-align:center;
+margin:25px;
+}
+
+#searchInput{
+width:60%;
+padding:12px;
+border-radius:25px;
+border:none;
+font-size:16px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.songRow{
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:#181818;
+padding:15px;
+border-radius:10px;
+margin-bottom:12px;
+border:1px solid white;
+transition:0.3s;
+}
+
+.songRow:hover{
+background:#282828;
+transform:scale(1.02);
+}
+
+.songLeft{
+display:flex;
+align-items:center;
+}
+
+.album img{
+width:70px;
+height:70px;
+border-radius:6px;
+margin-right:20px;
+}
+
+.song{
+font-size:18px;
+font-weight:600;
+}
+
+.movie{
+font-size:14px;
+color:#b3b3b3;
+}
+
+.controls{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.playBtn{
+background:#1DB954;
+border:none;
+color:white;
+font-size:18px;
+padding:10px 14px;
+border-radius:50%;
+cursor:pointer;
+}
+
+.likeBtn{
+background:none;
+border:none;
+font-size:20px;
+cursor:pointer;
+color:white;
+}
+
+.likeBtn.liked{
+color:red;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#181818;
+color:#b3b3b3;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎵 Telugu Songs Library</h1>
+<p>Golden Hits Playlist</p>
+</header>
+
+<div class="searchBox">
+<input type="text" id="searchInput" placeholder="Search songs..." onkeyup="searchSongs()">
+</div>
+
+<div class="container">
+
+<!-- SONG LIST -->
+
+<script>
+
+const songs = [
+
+["Priyatama Priyatama","Jagadeka Veerudu Athiloka Sundari","jvasimg.jpg"],
+["Nuvvem Maya","Okkadu","okkaduimg.jpg"],
+["Bangaru Kodipetta","Gharana Mogudu","gharana moguduimg.jpg"],
+["Botany Patamundi","Shiva","shivaimg.webp"],
+["Hello Guru Prema Kosame","Nirnayam","nirnayamimg.jpeg"],
+["Aha Allari","Khadgam","Khadgamimg.jpeg"],
+["Oke Okkadu Title Song","Oke Okkadu","oke okkaduimg.jpg"],
+["Vennelave Vennelave","Merupu Kalalu","merupukalaluimg.jpeg"],
+["Andamaina Premarani","Premikudu","premikuduimg.jpeg"],
+["Kannanule","Bombay","bombayimg.jpeg"],
+["Roja Roja","Roja","rojaimg.jpg"],
+["Yemaindho Yemo","Preminchukundam Raa","Preminchukundam Raaimg.jpeg"],
+["My Heart is Beating","Jalsa Rayudu","jalsaimg.jpeg"],
+["Nuvve Kavali Title Song","Nuvve Kavali","nuvvekavaliimg.jpg"],
+["Chilakama","Dalapathi","Dalapathiimg.jpg"],
+["Cheliya Cheliya","Kushi","kushiimg.jpg"],
+["Yamaha Nagari","Choodalani Vundi","Choodalani vundiimg.jpg"],
+["Uppongele Godavari","Godavari","Godavariimg.webp"],
+["Ramachakkani Sitaki","Godavari","Godavariimg.webp"],
+["Manasa Vacha","Godavari","Godavariimg.webp"]
+
+];
+
+let container=document.querySelector(".container");
+
+songs.forEach(song=>{
+
+let div=document.createElement("div");
+div.className="songRow";
+
+div.innerHTML=`
+
+<div class="songLeft">
+
+<div class="album">
+<img src="${song[2]}">
+</div>
+
+<div>
+<div class="song">${song[0]}</div>
+<div class="movie">${song[1]}</div>
+</div>
+
+</div>
+
+<div class="controls">
+
+<button class="likeBtn" onclick="toggleLike(this)">❤</button>
+
+<button class="playBtn" onclick="playSong('${song[0]} ${song[1]} song')">▶</button>
+
+</div>
+
+`;
+
+container.appendChild(div);
+
+});
+
+/* PLAY SONG */
+
+function playSong(query){
+
+let url="https://www.youtube.com/results?search_query="+query;
+window.open(url,"_blank");
+}
+
+/* LIKE */
+function toggleLike(btn){
+btn.classList.toggle("liked");
+}
+/* SEARCH */
+function searchSongs(){
+
+let input=document.getElementById("searchInput").value.toLowerCase();
+let rows=document.getElementsByClassName("songRow");
+
+for(let i=0;i<rows.length;i++){
+
+let text=rows[i].innerText.toLowerCase();
+
+if(text.includes(input)){
+rows[i].style.display="flex";
+}
+else{
+rows[i].style.display="none";
+}
+
+}
+
+}
+
+</script>
+
+</div>
+
+
+</body>
+</html>
+```
